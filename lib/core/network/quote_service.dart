@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../errors/app_failure.dart';
 
 class QuoteSnapshot {
@@ -25,7 +27,9 @@ class QuoteService {
   }) : _client = client ?? http.Client();
 
   Future<QuoteSnapshot> fetchUsdBrl() async {
-    final uri = Uri.parse('https://economia.awesomeapi.com.br/json/last/USD-BRL');
+    final uri = Uri.parse(
+      'https://economia.awesomeapi.com.br/json/last/USD-BRL',
+    );
 
     try {
       final response = await _client.get(uri).timeout(timeoutDuration);
@@ -38,7 +42,8 @@ class QuoteService {
       }
 
       final decoded = jsonDecode(response.body);
-      if (decoded is! Map<String, dynamic> || decoded['USDBRL'] is! Map<String, dynamic>) {
+      if (decoded is! Map<String, dynamic> ||
+          decoded['USDBRL'] is! Map<String, dynamic>) {
         throw const AppFailure(
           kind: FailureKind.server,
           userMessage: 'Resposta de cotação em formato inválido.',

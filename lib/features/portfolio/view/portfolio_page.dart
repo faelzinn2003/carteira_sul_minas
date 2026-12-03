@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../attachment/attachment_service.dart';
 import '../../auth/viewmodel/auth_viewmodel.dart';
 import '../data/portfolio_repository.dart';
@@ -66,10 +67,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                 onPressed: () => vm.loadPortfolio(widget.uid),
                 icon: const Icon(Icons.refresh),
               ),
-              IconButton(
-                onPressed: _logout,
-                icon: const Icon(Icons.logout),
-              ),
+              IconButton(onPressed: _logout, icon: const Icon(Icons.logout)),
             ],
           ),
           floatingActionButton: FloatingActionButton(

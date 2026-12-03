@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+
 import '../../../core/errors/app_failure.dart';
 import '../../../core/network/quote_service.dart';
 import '../model/asset_position.dart';
@@ -30,18 +31,15 @@ class PortfolioRepository {
     required PortfolioRemoteDataSource remote,
     required PortfolioLocalCache cache,
     required QuoteService quoteService,
-  })  : _remote = remote,
-        _cache = cache,
-        _quoteService = quoteService;
+  }) : _remote = remote,
+       _cache = cache,
+       _quoteService = quoteService;
 
   Future<PortfolioLoadResult> loadPositions(String uid) async {
     try {
       final items = await _remote.fetchPositionsForUser(uid);
       await _cache.saveForUser(uid, items);
-      return PortfolioLoadResult(
-        items: items,
-        origin: DataOrigin.remote,
-      );
+      return PortfolioLoadResult(items: items, origin: DataOrigin.remote);
     } on FirebaseException catch (e) {
       final cached = await _cache.readForUser(uid);
       if (cached != null) {
@@ -98,7 +96,9 @@ class PortfolioRepository {
       final cached = await _cache.readForUser(uid);
       if (cached != null) {
         final next = cached.items
-            .map((e) => e.id == position.id ? position.copyWith(ownerId: uid) : e)
+            .map(
+              (e) => e.id == position.id ? position.copyWith(ownerId: uid) : e,
+            )
             .toList();
         await _cache.saveForUser(uid, next);
       }

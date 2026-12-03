@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../viewmodel/auth_viewmodel.dart';
 
 class LoginPage extends StatefulWidget {
@@ -109,7 +110,9 @@ class _LoginPageState extends State<LoginPage> {
                   TextButton(
                     onPressed: vm.isBusy
                         ? null
-                        : () => setState(() => _isRegisterMode = !_isRegisterMode),
+                        : () => setState(
+                            () => _isRegisterMode = !_isRegisterMode,
+                          ),
                     child: Text(
                       _isRegisterMode
                           ? 'Já tenho conta'

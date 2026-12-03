@@ -1,23 +1,16 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+
 import '../../core/errors/app_failure.dart';
 
-enum AttachmentSelectionStatus {
-  selected,
-  cancelled,
-  permissionDenied,
-}
+enum AttachmentSelectionStatus { selected, cancelled, permissionDenied }
 
 class AttachmentResult {
   final AttachmentSelectionStatus status;
   final String? label;
   final String? message;
 
-  const AttachmentResult({
-    required this.status,
-    this.label,
-    this.message,
-  });
+  const AttachmentResult({required this.status, this.label, this.message});
 }
 
 class AttachmentService {
@@ -27,8 +20,9 @@ class AttachmentService {
 
   Future<AttachmentResult> pickReceiptImage({required bool fromCamera}) async {
     try {
-      final Permission permission =
-          fromCamera ? Permission.camera : Permission.photos;
+      final Permission permission = fromCamera
+          ? Permission.camera
+          : Permission.photos;
       var status = await permission.status;
 
       if (status.isDenied || status.isRestricted) {
@@ -38,8 +32,7 @@ class AttachmentService {
       if (status.isPermanentlyDenied || status.isDenied) {
         return const AttachmentResult(
           status: AttachmentSelectionStatus.permissionDenied,
-          message:
-              'Permissão negada. Você pode salvar sem comprovante ou abrir os ajustes do aparelho.',
+          message: 'Permissão negada. Você pode salvar sem comprovante ou abrir os ajustes do aparelho.',
         );
       }
 
@@ -66,8 +59,7 @@ class AttachmentService {
     } catch (_) {
       throw const AppFailure(
         kind: FailureKind.permission,
-        userMessage:
-            'Recurso de imagem indisponível no momento. Você pode continuar sem foto.',
+        userMessage: 'Recurso de imagem indisponível no momento. Você pode continuar sem foto.',
       );
     }
   }

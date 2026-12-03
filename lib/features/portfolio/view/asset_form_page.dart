@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../attachment/attachment_service.dart';
 import '../model/asset_position.dart';
 
@@ -70,7 +71,9 @@ class _AssetFormPageState extends State<AssetFormPage> {
   void _save() {
     if (!_formKey.currentState!.validate()) return;
 
-    final quantity = double.parse(_quantityController.text.replaceAll(',', '.'));
+    final quantity = double.parse(
+      _quantityController.text.replaceAll(',', '.'),
+    );
     final price = double.parse(_priceController.text.replaceAll(',', '.'));
 
     final position = AssetPosition(
@@ -91,9 +94,7 @@ class _AssetFormPageState extends State<AssetFormPage> {
     final isEditing = widget.initialPosition != null;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(isEditing ? 'Editar ativo' : 'Novo ativo'),
-      ),
+      appBar: AppBar(title: Text(isEditing ? 'Editar ativo' : 'Novo ativo')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -134,14 +135,17 @@ class _AssetFormPageState extends State<AssetFormPage> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _quantityController,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: const InputDecoration(
                   labelText: 'Quantidade',
                   border: OutlineInputBorder(),
                 ),
                 validator: (v) {
-                  final parsed = double.tryParse((v ?? '').replaceAll(',', '.'));
+                  final parsed = double.tryParse(
+                    (v ?? '').replaceAll(',', '.'),
+                  );
                   if (parsed == null || parsed <= 0) {
                     return 'Quantidade deve ser maior que zero';
                   }
@@ -151,14 +155,17 @@ class _AssetFormPageState extends State<AssetFormPage> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _priceController,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: const InputDecoration(
                   labelText: 'Preço médio (R\$)',
                   border: OutlineInputBorder(),
                 ),
                 validator: (v) {
-                  final parsed = double.tryParse((v ?? '').replaceAll(',', '.'));
+                  final parsed = double.tryParse(
+                    (v ?? '').replaceAll(',', '.'),
+                  );
                   if (parsed == null || parsed < 0) {
                     return 'Informe um preço médio válido';
                   }

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../../../core/errors/app_failure.dart';
 import '../../../core/network/quote_service.dart';
 import '../data/portfolio_repository.dart';
@@ -10,7 +11,7 @@ class PortfolioViewModel extends ChangeNotifier {
   final PortfolioRepository _repository;
 
   PortfolioViewModel({required PortfolioRepository repository})
-      : _repository = repository;
+    : _repository = repository;
 
   PortfolioViewState _state = PortfolioViewState.loading;
   List<AssetPosition> _items = const [];
