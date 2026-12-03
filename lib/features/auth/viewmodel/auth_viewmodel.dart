@@ -1,8 +1,10 @@
 import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+
 import '../../../core/errors/app_failure.dart';
-import '../data/auth_repository.dart';
+import '../auth_repository.dart';
 
 class AuthViewModel extends ChangeNotifier {
   final AuthRepository _repository;
@@ -12,7 +14,8 @@ class AuthViewModel extends ChangeNotifier {
   bool _isBusy = false;
   String? _errorMessage;
 
-  AuthViewModel({required AuthRepository repository}) : _repository = repository {
+  AuthViewModel({required AuthRepository repository})
+    : _repository = repository {
     _user = _repository.currentUser;
     _sub = _repository.authStateChanges().listen((user) {
       _user = user;

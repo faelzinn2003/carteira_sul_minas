@@ -36,8 +36,8 @@ class PortfolioLocalCache {
     if (savedAt == null) return null;
 
     final items = decoded
-        .whereType>()
-        .map(AssetPosition.fromJsonMap)
+        .where((e) => e is Map)
+        .map((e) => AssetPosition.fromJsonMap(Map<String, dynamic>.from(e)))
         .toList();
 
     return CachedPortfolio(items: items, savedAt: savedAt);

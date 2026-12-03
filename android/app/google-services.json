@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "173741716260",
+    "project_id": "carteirasulminas",
+    "storage_bucket": "carteirasulminas.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:173741716260:android:3ecb57d3f43bc5996539b1",
+        "android_client_info": {
+          "package_name": "com.example.carteira_sul_minas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8YQW3ptLWxEQNtrWfq_z0oGJs-q0zu78"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

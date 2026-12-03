@@ -12,10 +12,7 @@ class AppFailure implements Exception {
   final FailureKind kind;
   final String userMessage;
 
-  const AppFailure({
-    required this.kind,
-    required this.userMessage,
-  });
+  const AppFailure({required this.kind, required this.userMessage});
 
   @override
   String toString() => 'AppFailure($kind: $userMessage)';

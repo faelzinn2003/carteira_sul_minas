@@ -1,8 +1,9 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+
 import 'core/network/quote_service.dart';
 import 'features/attachment/attachment_service.dart';
-import 'features/auth/data/auth_repository.dart';
+import 'features/auth/auth_repository.dart';
 import 'features/auth/view/login_page.dart';
 import 'features/auth/viewmodel/auth_viewmodel.dart';
 import 'features/portfolio/data/portfolio_local_cache.dart';
@@ -24,7 +25,9 @@ Future<void> main() async {
     quoteService: QuoteService(),
   );
   final authViewModel = AuthViewModel(repository: authRepository);
-  final portfolioViewModel = PortfolioViewModel(repository: portfolioRepository);
+  final portfolioViewModel = PortfolioViewModel(
+    repository: portfolioRepository,
+  );
   final attachmentService = AttachmentService();
 
   runApp(

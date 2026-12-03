@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
+import 'package:carteira_sul_minas/core/network/quote_service.dart';
+import 'package:carteira_sul_minas/features/attachment/attachment_service.dart';
+import 'package:carteira_sul_minas/features/auth/auth_repository.dart';
+import 'package:carteira_sul_minas/features/auth/viewmodel/auth_viewmodel.dart';
+import 'package:carteira_sul_minas/features/portfolio/data/portfolio_local_cache.dart';
+import 'package:carteira_sul_minas/features/portfolio/data/portfolio_remote_datasource.dart';
+import 'package:carteira_sul_minas/features/portfolio/data/portfolio_repository.dart';
+import 'package:carteira_sul_minas/features/portfolio/viewmodel/portfolio_viewmodel.dart';
 import 'package:carteira_sul_minas/main.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('renderiza tela inicial do aplicativo', (
+    WidgetTester tester,
+  ) async {
+    final authVm = AuthViewModel(repository: AuthRepository());
+    final portfolioVm = PortfolioViewModel(
+      repository: PortfolioRepository(
+        remote: PortfolioRemoteDataSource(),
+        cache: PortfolioLocalCache(),
+        quoteService: QuoteService(),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      CarteiraSulMinasApp(
+        authViewModel: authVm,
+        portfolioViewModel: portfolioVm,
+        attachmentService: AttachmentService(),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Carteira Sul-Minas'), findsOneWidget);
   });
 }
